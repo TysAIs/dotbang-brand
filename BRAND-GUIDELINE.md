@@ -51,7 +51,7 @@ numbering. Section 10 is the map that records all of this.
 | S2 | **One-colour law.** The mark is one colour, always. White on black is the primary form; the same geometry in black is the one-colour form for light surfaces. Never split the mark into two colours. | Mark spec |
 | S3 | **The blue-dot variant is RETIRED.** It does not exist as a variant, a fallback, or a small-size substitute. | Mark spec; the owner, Nov 20 |
 | S4 | **Canvas is pitch black `#000000`** on every brand surface — pages, documents, decks, thumbnails, social art. Not a lifted black, not a gradient panel. | v3.0 D4, carried |
-| S5 | **Accent blue is `#0297DE`** (Electric Blue). `#6CACE4` is retired and banned everywhere, including boards and comparison renders. | v3.0 D12, carried |
+| S5 | **Accent blue is `#00C2FF`** (Electric Blue). `#0297DE` is retired (too dark on black, 6.48:1) and `#6CACE4` stays retired and banned everywhere, including boards and comparison renders. | v3.0 D12 as amended by D18, 2026-11-29 |
 | S6 | **The name is written exactly `dotBANG`** — one word, that capitalisation, in every context. | v3.0 §16, carried |
 | S7 | **Texture is the two mark systems of §1**: dot render (halftone/dither) for images, character field for texture — white marks on the black field, tone from coverage only. No other textures exist in this system. (Rewritten Nov 20 — see conflict C7.) | the owner, Nov 18; teardown + rendering research, Nov 20 |
 | S8 | **Type is Space Grotesk + Space Mono** (the owner's pick P2, Nov 20), self-hosted, SIL OFL 1.1, $0. Space Grotesk is the voice/display face (300–700; nothing above 700 exists; no italics in either face); Space Mono is the data/label face (static 400/700 only). §3 carries the re-derived scale. The 8pt spacing scale and radii 14 / 18 / 24 / 999 are unchanged. Inter + JetBrains Mono is retired — history, not an alternative (§3). | the owner, Nov 20; font options memo |
@@ -179,7 +179,7 @@ Four values in a strict hierarchy. Everything else is one of them at an alpha. C
 |---|---|---|---|
 | Pitch Black | `#000000` | The field: all backgrounds | the remainder (≈ 75%+) |
 | White | `#FFFFFF` | The voice: text, marks, logo, primary buttons, field glyphs | ≈ 22% |
-| Electric Blue | `#0297DE` | The signal: current place, live state, hover, focus | 5% under v3.0 law; **3% if O3 lands** |
+| Electric Blue | `#00C2FF` | The signal: current place, live state, hover, focus | 5% under v3.0 law; **3% if O3 lands** |
 | Hot (hex = O1) | `#FD6821` / `#FF4D2E` | The action: small actions only | at most 1% |
 
 Combined blue + hot never exceeds 4% under the O3 recommendation (5% + 1% under v3.0 numbers until O3 is decided — flagged, not hidden).
@@ -190,9 +190,9 @@ Combined blue + hot never exceeds 4% under the O3 recommendation (5% + 1% under 
 - Derived whites, the only other screen tones: dim `rgba(255,255,255,0.58)` (secondary text; the reading floor, ≈ 7.0:1), faint `0.36` (large/decorative only, ≈ 3.1:1), hairline `0.12`, hairline-soft `0.07`, panel `0.03`.
 - Document colours (PDF/print): body `#E6E6EA`, secondary `#B4B4BC` — set on the black field, exactly as on screen.
 
-### Electric Blue `#0297DE` — tertiary, subtle, sparing
+### Electric Blue `#00C2FF` — tertiary, subtle, sparing
 
-Contrast on black 6.48:1 (AA, below AAA — one more reason it is never body text); on white 3.24:1 (reinforcement only; shape carries identity, blue never does).
+Contrast on black 10.16:1 (AAA for normal text, which is headroom, not a licence to use it as body text); on white 2.07:1 (reinforcement only; shape carries identity, blue never does).
 
 - Permitted at rest: active-state markers (current nav item, selected tab edge, current row indicator); live indicators (status dots, recording markers, soft glow allowed); section index numerals.
 - Permitted on interaction: hover (link text, card borders with soft edge glow, button borders/text); focus (visible focus ring, 2 px, offset 2 px); table-row hover wash at 6% alpha in product UI.
@@ -270,7 +270,7 @@ The logo is the punctuation the name plays on, made literal: **a perfectly round
 
 - **Liquid glass** is chrome plus the single priority panel in a view; everything else is solid. Fill `rgba(10,10,10,0.52)`; backdrop `blur(20px) saturate(160%)` for chrome, 16 px for panels; border 1 px solid white 12%; radius 24 px panels / 999 px bars (header floats 16 px off the viewport edges); shadow `0 12px 44px rgba(0,0,0,0.40)`; budget max 3 blurred surfaces per viewport; fallback solid `rgba(5,5,5,0.92)`, layout unmoved.
 - Text on glass is white or dim white at rest; **blue on glass exists only as the chrome hover state**; hot never appears on or in glass.
-- **The horizon** (the one gradient exception): `linear-gradient(to bottom, #000000 0%, #000000 66%, #FFFFFF 90%, #0297DE 94%, #0297DE 100%)`, height 240 px. Once per marketing page, last element in the document, no text, links, wordmark, or legal line on it. Never in CRM, product UI, documents, decks, or inside a card. Hot never enters it.
+- **The horizon** (the one gradient exception): `linear-gradient(to bottom, #000000 0%, #000000 66%, #FFFFFF 90%, #00C2FF 94%, #00C2FF 100%)`, height 240 px. Once per marketing page, last element in the document, no text, links, wordmark, or legal line on it. Never in CRM, product UI, documents, decks, or inside a card. Hot never enters it.
 
 ## 7. Positioning (research R1 — the copy governor)
 
@@ -410,6 +410,7 @@ carried sections ("section 7", "§29") use v3.0 numbering.
 | 1.0 | November 2026 | First complete system: mark, palette, type scale, glass, ASCII field, spacing, naming, voice. Type set in system stacks. |
 | 2.0 | November 2026 | Font standardization (Inter + JetBrains Mono, self-hosted, pinned) replacing system stacks as the brand face. Expanded from 9 sections to 29: governance, decision log, type-data rules, fallbacks and licensing, diagrams, iconography, imagery, charts, tables, locked templates, accessibility, motion, legal, asset management. Readability floors added for documents. the owner's nine principles recorded in section 2. |
 | 3.0 | 2026-11-15 | Finalised as official on the owner's instruction; supersedes 2.0 in full. Domain corrected to `dotbang.io` (section 16). Accent blue changed to Electric Blue `#0297DE` throughout, with the contrast figures recomputed to 6.48:1 and the spot reference retired (D12). The footer horizon gradient recorded as the single named exception to the no-blue-gradient rule, with its limits written down (D13). Liquid glass chrome restated as law from the colour section, with the blue-on-glass rule narrowed so sections 6 and 11 agree. Machine-readable tokens added in `design/`. The eight locked facts are listed at the head of this document. |
+| 4.1 | 2026-11-29 | Accent value only. Electric Blue moves from `#0297DE` to `#00C2FF` on the owner's ruling of 2026-11-29 (D18): the old value read too dark on pitch black at 6.48:1, the new one is 10.16:1. S5, the colour table, the blue section, the horizon stops, the Appendix B token table and the machine tokens in `design/` all carry the new value. Role, share ceiling, hover-only rules and every other law are unchanged. No other law changed. |
 | 3.1 | 2026-11-20 | Mark only. Locked facts L2/L6 and §§4–5 synced to the settled final mark: one colour, 190 × 413 geometry (stem height 300, straight taper 72 to 62, gaps 36/36, dot Ø82, overshoot 5). The blue-dot mark is retired as variant, fallback and small-size substitute; small sizes use the tier files. Mark cross-references aligned in §§6, 22, 24, 25, 26 and Appendix A. No other law changed. |
 
 ## Carried §2. Brand foundation
@@ -455,8 +456,9 @@ Recorded so these choices are not re-litigated or silently swapped later. Each e
 | D9 | **Email is designed for its Arial fallback** | Only about a quarter of email clients fully support web fonts; Gmail ignores them entirely and Outlook on Windows falls back silently. In email, the fallback is not the exception, it is the design case (section 21). | Designing email in Inter and hoping. |
 | D10 | **[Continues as OPEN pick O2 in v4.0 (§0/§1): the alpha bands are the owner's to freeze.]** **ASCII field alpha is the one open item** | The field's alpha range (0.05 to 0.22, section 11) is deliberately NOT frozen in v2.0. Working guidance: the bright end for heroes and marketing, the dim end for app chrome and the CRM. The owner eyeballs real surfaces and freezes it in a future amendment. Until then it stays a range, and nobody narrows it unilaterally. | Freezing it now on a guess. |
 | D11 | **The domain is `dotbang.io`** (section 16) | Registered 2026-11-14, email routing live the same day, DNS delegated. Every machine-context example in the guideline now uses it. | `dotbang.dev`, which v2.0 named in its naming-law example and which is not owned. Also rejected: leaving the example generic, because a guideline that will not name its own domain teaches the next person to guess. |
-| D12 | **Accent blue is Electric Blue `#0297DE`** (sections 4, 6, 26) | Brief of 2026-11-15. Computed contrast on the black field is 6.48:1: WCAG AA for normal text, below AAA, which is a further reason the blue is never body text. White on it is 3.24:1, so white type on a blue plate stays banned exactly as it was. Black on it is 6.48:1. The restrictions, share ceiling and hover-only rules are unchanged: this is one value changed, not a new licence for blue. | Keeping `#6CACE4`, the lighter v2.0 blue (8.66:1 on black): it is easier to place but reads as a tint rather than a signal next to the black field. A second blue for product UI: that is a second brand. |
+| D12 | **[SUPERSEDED by D18, 2026-11-29: the value is now `#00C2FF`; the role and restriction reasoning below still stands.]** **Accent blue is Electric Blue `#0297DE`** (sections 4, 6, 26) | Brief of 2026-11-15. Computed contrast on the black field is 6.48:1: WCAG AA for normal text, below AAA, which is a further reason the blue is never body text. White on it is 3.24:1, so white type on a blue plate stays banned exactly as it was. Black on it is 6.48:1. The restrictions, share ceiling and hover-only rules are unchanged: this is one value changed, not a new licence for blue. | Keeping `#6CACE4`, the lighter v2.0 blue (8.66:1 on black): it is easier to place but reads as a tint rather than a signal next to the black field. A second blue for product UI: that is a second brand. |
 | D13 | **The footer horizon is the only gradient involving blue** (section 6) | the owner named it on 2026-11-15: black to white to Electric Blue at the foot of a marketing page. It closes the page, it carries no text, and it appears once per page. Recorded with its limits so it cannot be cited to justify a blue gradient anywhere else. | Banning it and losing the signature close. Also rejected: allowing it as a general gradient, which would put the blue into decoration and break the presence rule. |
+| D18 | **Accent blue is Electric Blue `#00C2FF`** (sections 2, 6, 26; amends D12 and S5). Numbered D18, not D14, because D14 to D17 are the audit draft's ids referenced elsewhere in this file. | the owner's ruling of 2026-11-29: `#0297DE` reads too dark on pitch black. Four values were rendered in the roles the accent actually plays (kicker rule, section index, keyrule, live dot, link at rest and hover, focus ring, card border on hover, horizon last stop) and the brightest, most cyan candidate was picked. Contrast on black is 10.16:1 (AAA for normal text, headroom rather than a licence); on white 2.07:1, so white type on a blue plate stays banned. `#0297DE` joins `#6CACE4` as retired and banned. Role, share ceiling, hover-only rules and the horizon exception are unchanged: one value changed, not a new licence for blue. | Keeping `#0297DE` and calling it close enough: it is the value the owner rejected on sight. Going further to a pale cyan: it reads as a tint rather than a signal next to the black field. |
 
 ### v4.0 settled decisions (2026-11-20)
 
@@ -466,7 +468,7 @@ Recorded so these choices are not re-litigated or silently swapped later. Each e
 | S2 | One-colour law: white on black is primary; the same geometry in black is the one-colour form for light surfaces | Mark spec |
 | S3 | The blue-dot variant is retired: not a variant, a fallback, or a small-size substitute | Mark spec; the owner, Nov 20 |
 | S4 | Canvas is pitch black `#000000` on every brand surface | v3.0 D4, carried |
-| S5 | Accent blue is `#0297DE`; `#6CACE4` is retired and banned everywhere | v3.0 D12, carried |
+| S5 | Accent blue is `#00C2FF`; `#0297DE` and `#6CACE4` are retired and banned everywhere | v3.0 D12 as amended by D18, 2026-11-29 |
 | S6 | The name is written exactly `dotBANG` | v3.0 §16, carried |
 | S7 | Texture is the two systems of §1: dot render for images, character field for texture; tone from coverage only | the owner, Nov 18; teardown + rendering research, Nov 20 |
 | S8 | Type is Space Grotesk + Space Mono (the owner's pick P2), self-hosted, SIL OFL 1.1; Inter + JetBrains Mono retired to history | the owner, Nov 20 |
@@ -886,7 +888,7 @@ are corrected.
 |---|---|
 | `--black` | #000000 |
 | `--white` | #FFFFFF |
-| `--accent` | #0297DE |
+| `--accent` | #00C2FF |
 | `--dim` / `--faint` | rgba(255,255,255,0.58) / rgba(255,255,255,0.36) |
 | `--font-sans` | Space Grotesk first (stack in the token file) |
 | `--font-mono` | Space Mono first (stack in the token file) |

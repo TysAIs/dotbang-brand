@@ -44,7 +44,7 @@
   /* colour, guideline section 2 */
   --black: #000000; /* the field */
   --white: #FFFFFF; /* the voice */
-  --accent: #0297DE; /* Electric Blue, the signal (D12) */
+  --accent: #00C2FF; /* Electric Blue, the signal (D12) */
   --dim: rgba(255,255,255,0.58);
   --faint: rgba(255,255,255,0.36);
   --hair: rgba(255,255,255,0.12);
@@ -53,8 +53,8 @@
   --card: #050505;
   --glass: rgba(10,10,10,0.52);
   --glass-fallback: rgba(5,5,5,0.92);
-  --accent-row-wash: rgba(2,151,222,0.06); /* product UI table row hover only */
-  --accent-glow: rgba(2,151,222,0.28); /* live indicator glow only */
+  --accent-row-wash: rgba(0,194,255,0.06); /* product UI table row hover only */
+  --accent-glow: rgba(0,194,255,0.28); /* live indicator glow only */
   --shadow: rgba(0,0,0,0.40);
   --doc-body: #E6E6EA; /* documents only */
   --doc-grey: #B4B4BC; /* documents only */
@@ -164,7 +164,7 @@
 
   /* the footer horizon, guideline section 6, decision D13. Shaped, not a straight ramp. */
   --horizon-height: 240px;
-  --gradient-horizon: linear-gradient(to bottom, #000000 0%, #000000 66%, #FFFFFF 90%, #0297DE 94%, #0297DE 100%);
+  --gradient-horizon: linear-gradient(to bottom, #000000 0%, #000000 66%, #FFFFFF 90%, #00C2FF 94%, #00C2FF 100%);
 
   /* motion, carried guideline section 27 */
   --motion-ui: 0.18s ease;
@@ -180,7 +180,7 @@
   /* focus, guideline section 2 and carried section 26 */
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
-  --focus-ring-color: #0297DE;
+  --focus-ring-color: #00C2FF;
 }
 
 /* Astryx theme surface. Brand law outranks a component library defaults, so these are mapped

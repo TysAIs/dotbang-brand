@@ -68,7 +68,7 @@ Budgets are per page, initial load, measured compressed (gzip/brotli) unless sta
 
 ## 4. Quality bar (a build is not "done" until all are evidenced)
 
-- **Accessibility:** WCAG 2.2 AA. Semantic landmarks, one h1 per page, visible focus states, full keyboard path, contrast ≥ 4.5:1 for text (white on #000 passes trivially; blue #0297DE is never body text on black without a size/weight check). ASTRYX components keep their built-in ARIA — do not strip it when re-skinning.
+- **Accessibility:** WCAG 2.2 AA. Semantic landmarks, one h1 per page, visible focus states, full keyboard path, contrast ≥ 4.5:1 for text (white on #000 passes trivially; blue #00C2FF is never body text on black without a size/weight check). ASTRYX components keep their built-in ARIA — do not strip it when re-skinning.
 - **Responsive:** designed at 360 px first, then 768, then 1440. No horizontal scroll at 360. Touch targets ≥ 44×44 px. The field and hero lockups reflow per the guide's lockup-separation rule (mark and wordmark are independent elements, placed per layout, never a fused image).
 - **Throttled evidence, required before "done":** Lighthouse mobile run on a Moto G-class profile (4–6× CPU throttle, throttled 4G) with all §3.2 numbers green, saved to the repo; plus a real low-end Android pass when hardware is available. Desktop-only scores prove nothing.
 - **Budget enforcement:** bundle size checked in the build (size-limit or equivalent); a budget regression fails the build.
@@ -80,7 +80,7 @@ Budgets are per page, initial load, measured compressed (gzip/brotli) unless sta
 ASTRYX facts (verified Nov 20, 2026): Meta's open-source design system, MIT license, public beta (v0.7.x; v0.7.16 published Nov 14, 2026; #1 GitHub trending week of Nov 16). React 19+ and StyleX only — it is NOT framework-agnostic. 150+ accessible typed components, 10 shipped themes, templates, a CLI, and an MCP server so our agents query component APIs instead of guessing. Eight years of internal Meta use (13,000+ products) under the beta API. Two consumption paths: pre-built CSS, or build-from-source so only imported components' styles ship — **we always take build-from-source.**
 
 How it gets re-skinned — one `defineTheme` call is the whole brand surface:
-- `color.accent`: **#0297DE** (seeded as the accent; the engine derives the palette from it). Accent stays UI-only per the guide: never in the logo, ≤ the guide's ceiling, never decoration.
+- `color.accent`: **#00C2FF** (seeded as the accent; the engine derives the palette from it). Accent stays UI-only per the guide: never in the logo, ≤ the guide's ceiling, never decoration.
 - Background/surface tokens overridden to **pitch black #000000** ground with white as the working ink; neutralStyle set cold. dotBANG is a dark-only brand — we ship one mode and disable the light scheme rather than maintain a second identity.
 - `typography`: heading/body family **Space Grotesk**, code family **Space Mono**, self-hosted via the theme's font `url` support + our own subsetting pipeline (§3.3). Type scale re-derived to the guide's frozen scale, not ASTRYX defaults.
 - `radius`: base **0** (multiplier irrelevant at 0). The brand is square and pixelated; rounded corners are a conformance fail.

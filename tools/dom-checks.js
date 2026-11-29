@@ -11,8 +11,8 @@
  *   - whether the accent token and the focus ring are wired
  */
 (() => {
-  const ACCENT_HEX = '#0297DE';
-  const ACCENT_RGB = 'rgb(2, 151, 222)';
+  const ACCENT_HEX = '#00C2FF';
+  const ACCENT_RGB = 'rgb(0, 194, 255)';
   const report = { url: location.href, pass: [], fail: [], warn: [], accentGradientElements: 0 };
 
   const text = document.body.innerText || '';
@@ -45,7 +45,7 @@
   else if (headers.some(hasGlass)) report.pass.push('header has a backdrop-filter (glass chrome, on the header or inside it)');
   else report.fail.push('header has no backdrop-filter: not glass chrome');
 
-  const isAccentGradient = (bg) => /gradient/i.test(bg) && (bg.includes('151, 222') || bg.toLowerCase().includes('0297de'));
+  const isAccentGradient = (bg) => /gradient/i.test(bg) && (bg.includes('194, 255') || bg.toLowerCase().includes('00c2ff'));
   const accentGradientEls = [...document.querySelectorAll('*')].filter((el) => isAccentGradient(getComputedStyle(el).backgroundImage));
   report.accentGradientElements = accentGradientEls.length;
   const inFooter = accentGradientEls.filter((el) => el.closest('footer, [role="contentinfo"]'));

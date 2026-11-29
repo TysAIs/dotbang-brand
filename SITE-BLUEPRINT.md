@@ -16,7 +16,7 @@ guideline, the guideline wins until the owner amends it (AGENTS.md, "Conflicts a
 | Item | Old blueprint | v3 | Why |
 |---|---|---|---|
 | Domain | `dotbang.dev` | `dotbang.io` | Registered 2026-11-14, email routing live. `.dev` is not owned and never was. |
-| Accent | `#6CACE4` | **Electric Blue `#0297DE`, ruled** | Brief 2026-11-15, closed by guideline v3 the same day (D12). One value, one token, no comparison variant. Section 4 keeps the contrast numbers because they are the reason the blue is never body text. |
+| Accent | `#6CACE4` | **Electric Blue `#00C2FF`, ruled** | Brief 2026-11-15, closed by guideline v3 the same day (D12). One value, one token, no comparison variant. Section 4 keeps the contrast numbers because they are the reason the blue is never body text. |
 | Footer | plain black field | **horizon**: black → white → Electric Blue | the owner's named exception to "never a gradient involving the blue". Recorded in the guideline v3 decision log as D13 so it is not re-litigated. |
 | Chrome | glass, unspecified | liquid glass header and footer bars, white text, blue on hover | This was already guideline law (§11); v3 stops treating it as optional. |
 | Stack | plain static HTML, no build step | **React 19 + Astryx**, Vite build, brand tokens | Brief 2026-11-15. Section 9 has the cost, including the part that is not free. |
@@ -63,7 +63,7 @@ tiny share of any surface. The blue is settled law, not a candidate. Colour law 
 
 | Role | Hex | On black | White on it | Black on it | Status |
 |---|---|---|---|---|---|
-| Electric Blue (accent) | `#0297DE` | 6.48:1 | 3.24:1, so white type on a blue plate stays banned | 6.48:1 | **Current law**, guideline v3 D12, ruled 2026-11-15 |
+| Electric Blue (accent) | `#00C2FF` | 10.16:1 | 2.07:1, so white type on a blue plate stays banned | 10.16:1 | **Current law**, guideline v4.1 D18, ruled 2026-11-29 (was `#0297DE`, retired) |
 
 The contrast numbers are computed with the WCAG 2.x relative-luminance formula, not quoted from memory
 (`tools/contrast.py` in the build workspace).
@@ -225,7 +225,7 @@ Anything in that list that appears on the page appears as a labelled placeholder
 
 ## 12. Decisions this document puts to the owner
 
-1. ~~**Accent hex:** `#0297DE` or keep `#6CACE4`~~ **Closed 2026-11-15: `#0297DE`, guideline v3 D12.**
+1. ~~**Accent hex:** `#0297DE` or keep `#6CACE4`~~ **Closed 2026-11-15: `#0297DE`, guideline v3 D12. Reopened and re-closed 2026-11-29: `#00C2FF`, guideline v4.1 D18.**
 2. **Horizon footer:** confirm the black → white → blue gradient as a standing brand exception (D13).
 3. **Hero copy:** the wordmark-led hero is the recommendation; alternative is a statement headline with the
    wordmark smaller in the header.

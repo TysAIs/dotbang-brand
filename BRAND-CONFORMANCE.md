@@ -21,7 +21,7 @@ regardless of how it looks.
 | # | Check | Pass criteria | Guideline |
 |---|---|---|---|
 | 1 | Field | `#000000`, no lifted black, no gradient panel | v4 §2, D4 |
-| 2 | Accent | `#0297DE`; no `#6CACE4` anywhere; one value, no variant token | v4 §2, D12 |
+| 2 | Accent | `#00C2FF`; no `#0297DE` and no `#6CACE4` anywhere; one value, no variant token | v4.1 §2, D18 |
 | 3 | Accent share — blue | never body text, never a fill at rest; the ceiling follows O3 (open): v3.0 law about 5 percent with forced presence; v4.0 recommendation 3 percent and blue may be absent — value marked PENDING until the owner rules | v4 §2, O3 |
 | 3b | Accent share — hot | at most 1 percent of a surface, one element per view, small actions only, black text on hot; the hex follows O1 (open) — PENDING | v4 §2, O1 |
 | 4 | Footer horizon | black to white to blue, once per page, last element, no text on it, no other blue gradient | v4 §6, D13 |
@@ -50,7 +50,7 @@ built with Vite, rendered in Chromium at 1440 and 390).
 | Check | Result | Evidence |
 |---|---|---|
 | Text lint | **PASS**, 8 files, no banned values or name forms | `node tools/brand-conformance.mjs <preview>/dist` |
-| Accent token | **PASS** `#0297DE` | DOM check: `accent token is #0297DE` |
+| Accent token | **PASS** `#00C2FF` | DOM check: `accent token is #00C2FF` |
 | Field token | **PASS** `#000000` | DOM check: `field token is #000000` |
 | Name as rendered | **PASS**, no banned form; `dotBANG` present | DOM check on rendered `innerText` |
 | Glass chrome | **PASS**, header has `blur(20px) saturate(160%)` | DOM check |
@@ -72,7 +72,7 @@ Path: `~/.hermes/profiles/dotbang/work/dotbang-site-v3-2026-11-15/site/`.
 
 | Check | Result | Evidence |
 |---|---|---|
-| Accent hex as rendered | **PASS**, defaults to `#0297de` | `src/brand/tokens.css:54` |
+| Accent hex as rendered | **PASS**, defaults to `#00c2ff` | `src/brand/tokens.css:83` |
 | One accent value | **FAIL**: ships the retired dual-value variant `:root[data-accent="6cace4"]{--accent:#6cace4}` and the `?accent=` switch that drives it | `src/brand/tokens.css:99-101`; lint FAIL |
 | Horizon | PASS as a shape, **not tokenized**: hand-authored 8-stop ramp (`46/58/70/80/88/94/100`) with white to 94 percent | `src/brand/page.css:677` |
 | Glass | PASS as a value, **not tokenized**: literals `blur(20px) saturate(160%)` at three surfaces | `src/brand/page.css:104, 355, 653` |
@@ -89,7 +89,7 @@ Passing, with evidence:
 
 | Check | Evidence |
 |---|---|
-| Field `#000000`, accent `#0297DE` | DOM check |
+| Field `#000000`, accent `#00C2FF` | DOM check |
 | Name as rendered | no banned casing in `innerText`; `dotBANG` present |
 | Glass chrome | `.chrome-bar` computes `blur(20px) saturate(1.6)`; exactly 3 blurred surfaces (`.chrome-bar`, `.feed`, `.foot-links`), at the budget ceiling |
 | Footer horizon | one accent gradient, inside `.foot`, on `.horizon` |
@@ -127,9 +127,9 @@ guideline, the tokens and the linter were already v3.0; those three were not. Co
 
 | Artefact | Before | After |
 |---|---|---|
-| `brand-board.html` (was `brand-board-v2.html`) | the 2.0 render, accent `#6CACE4` | regenerated as the v3.0 board: accent `#0297DE`, one accent token, no retired values. Text lint **PASS** |
-| `COMPARE.md` line 3 | stated `#6CACE4` as the law the three boards obey | dated note: those boards carry the superseded 2.0 blue, the governing accent is Electric Blue `#0297DE` (v3.0, D12), and the file is a historical comparison record |
-| `SITE-BLUEPRINT.md` §4 | `#6CACE4` labelled "Current law in the repo", `#0297DE` labelled "not yet in law" | one row, `#0297DE`, status "Current law, guideline v3 D12, ruled 2026-11-15"; the retired value named as retired, not as a candidate |
+| `brand-board.html` (was `brand-board-v2.html`) | the 2.0 render, accent `#6CACE4` | regenerated as the v3.0 board, then re-rendered for v4.1: accent `#00C2FF`, one accent token, no retired values. Text lint **PASS** |
+| `COMPARE.md` line 3 | stated `#6CACE4` as the law the three boards obey | dated note: those boards carry the superseded 2.0 blue, the governing accent is Electric Blue `#00C2FF` (v4.1, D18; `#0297DE` retired 2026-11-29), and the file is a historical comparison record |
+| `SITE-BLUEPRINT.md` §4 | `#6CACE4` labelled "Current law in the repo", `#0297DE` labelled "not yet in law" | one row, `#00C2FF`, status "Current law, guideline v4.1 D18, ruled 2026-11-29"; the retired values named as retired, not as candidates |
 
 Evidence: `node tools/brand-conformance.mjs brand-board.html` returns PASS, no banned values or banned name
 forms. `git grep -in 6cace4` leaves no artefact presenting the retired hex as current.

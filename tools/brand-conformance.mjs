@@ -22,13 +22,13 @@ import { join, extname, basename } from 'node:path';
 
 const SCAN_EXT = new Set(['.css', '.js', '.mjs', '.html', '.ts', '.tsx', '.jsx', '.svg', '.json']);
 
-const ACCENT = '#0297DE';
-const BANNED_HEX = ['#6CACE4'];
+const ACCENT = '#00C2FF';
+const BANNED_HEX = ['#6CACE4', '#0297DE'];
 const BANNED_NAMES = ['DOTBANG', 'DotBang', 'Dotbang', 'dot bang', 'dot Bang'];
 const TOKEN_FILE_REQUIREMENTS = [
   ['--black', '#000000'],
   ['--white', '#FFFFFF'],
-  ['--accent', '#0297DE'],
+  ['--accent', '#00C2FF'],
 ];
 
 const stripComments = (text, ext) => {
@@ -79,7 +79,7 @@ for (const file of files) {
 
   for (const hex of BANNED_HEX) {
     if (new RegExp(hex, 'i').test(text)) {
-      failures.push(`${Where}: retired accent hex ${hex} is present (superseded by ${ACCENT}, guideline D12)`);
+      failures.push(`${Where}: retired accent hex ${hex} is present (superseded by ${ACCENT}, guideline D18)`);
     }
   }
 

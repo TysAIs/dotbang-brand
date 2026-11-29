@@ -231,7 +231,7 @@ const ts = `/**
  *
  * Import the values the build needs:
  *   import { tokens, cssVars, conformance } from '@brand/dotbang.tokens';
- *   tokens.color.accent        // "#0297DE"
+ *   tokens.color.accent        // "#00C2FF"
  *   cssVars['--accent']        // "var(--accent)" mirror of the CSS custom properties
  */
 export const tokens = ${JSON.stringify(t, null, 2)} as const;

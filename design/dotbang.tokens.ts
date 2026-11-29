@@ -5,7 +5,7 @@
  *
  * Import the values the build needs:
  *   import { tokens, cssVars, conformance } from '@brand/dotbang.tokens';
- *   tokens.color.accent        // "#0297DE"
+ *   tokens.color.accent        // "#00C2FF"
  *   cssVars['--accent']        // "var(--accent)" mirror of the CSS custom properties
  */
 export const tokens = {
@@ -25,7 +25,7 @@ export const tokens = {
   "color": {
     "black": "#000000",
     "white": "#FFFFFF",
-    "accent": "#0297DE",
+    "accent": "#00C2FF",
     "dim": "rgba(255,255,255,0.58)",
     "faint": "rgba(255,255,255,0.36)",
     "hair": "rgba(255,255,255,0.12)",
@@ -34,8 +34,8 @@ export const tokens = {
     "card": "#050505",
     "glass": "rgba(10,10,10,0.52)",
     "glassFallback": "rgba(5,5,5,0.92)",
-    "accentRowWash": "rgba(2,151,222,0.06)",
-    "accentGlow": "rgba(2,151,222,0.28)",
+    "accentRowWash": "rgba(0,194,255,0.06)",
+    "accentGlow": "rgba(0,194,255,0.28)",
     "shadow": "rgba(0,0,0,0.40)",
     "docBody": "#E6E6EA",
     "docGrey": "#B4B4BC"
@@ -216,7 +216,7 @@ export const tokens = {
       "shadow": "0 12px 44px {color.shadow}",
       "textRest": "#FFFFFF",
       "textSecondaryRest": "rgba(255,255,255,0.58)",
-      "textHover": "#0297DE"
+      "textHover": "#00C2FF"
     },
     "panel": {
       "fill": "rgba(10,10,10,0.52)",
@@ -256,11 +256,11 @@ export const tokens = {
           "position": "90%"
         },
         {
-          "color": "#0297DE",
+          "color": "#00C2FF",
           "position": "94%"
         },
         {
-          "color": "#0297DE",
+          "color": "#00C2FF",
           "position": "100%"
         }
       ],
@@ -317,7 +317,7 @@ export const tokens = {
     "width": "2px",
     "offset": "2px",
     "style": "solid",
-    "color": "#0297DE"
+    "color": "#00C2FF"
   },
   "conformance": {
     "bannedHexes": [

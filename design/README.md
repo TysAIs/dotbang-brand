@@ -25,7 +25,7 @@ node tools/brand-conformance.mjs ../path/to/dist
 import '@brand/dotbang.tokens.css';       // in the app entry, before any component CSS
 import { tokens, cssVars } from '@brand/dotbang.tokens';
 
-const accent = tokens.color.accent;        // "#0297DE"
+const accent = tokens.color.accent;        // "#00C2FF"
 const horizon = tokens.gradient.horizon;   // stops, height, placement rules
 ```
 
